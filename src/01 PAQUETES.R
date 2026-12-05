@@ -25,6 +25,8 @@ p_load(
   progress,     #BARRA DE PROGRESO EN EL MCMC
   RColorBrewer, #PALETAS DE COLORES PARA GRAFICOS
   knitr,        #TABLAS EN EL INFORME
-  tools         #REVISAR SI SE USA; SI NO, SE QUITA AL FINAL
+  tools,        #REVISAR SI SE USA; SI NO, SE QUITA AL FINAL
+  rsvg,
+  here
 )
 
