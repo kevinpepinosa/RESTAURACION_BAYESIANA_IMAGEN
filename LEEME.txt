@@ -1,0 +1,58 @@
+RESTAURACION BAYESIANA DE IMAGENES - CASO DE ESTUDIO DE ESTADISTICA BAYESIANA
+Universidad Nacional de Colombia. Kevin Andres Pepinosa Narvaez y Jeans Sleyn Gomez Munoz.
+Profesor: Juan Camilo Sosa Martinez.
+
+QUE HAY EN ESTA CARPETA
+  BAYESIANA PROYECTO.Rproj   proyecto de RStudio (fija la raiz; las rutas se arman con el paquete here)
+  EJECUTAR_TODO.R            reproduce tablas y figuras del informe con un solo comando
+  data/                      las tres imagenes originales (horse_binaria.png, camera_grises.png, astronaut_rgb.png)
+  src/                       codigo fuente, numerado en el orden en que se ejecuta
+  resultados/cadenas/        cadenas MCMC guardadas (.rds)
+  resultados/tablas/         tablas del informe (.tex y .rds)
+  resultados/figuras/        figuras del informe (.pdf)
+  resultados/consola_*.txt   registro de la corrida original (consola_*_original.txt si se vuelve a correr)
+  resultados/sesion_R.txt    version de R y de los paquetes usados
+
+COMO REPRODUCIR (UNOS 15 MINUTOS)
+  1. Abrir "BAYESIANA PROYECTO.Rproj" en RStudio.
+  2. Si faltan las cadenas de grises y RGB, copiar a resultados/cadenas los archivos de la carpeta
+     CADENAS_PESADAS (final_grises_sigma_*.rds y final_rgb_sigma_*.rds; unos 0.9 GB en total).
+  3. Correr EJECUTAR_TODO.R (en RStudio: abrirlo y pulsar "Source").
+  El script no vuelve a simular: lee las cadenas guardadas y regenera las tablas y figuras.
+  Los paquetes se instalan solos con pacman la primera vez (ver src/00_CONFIGURACION.R, seccion 0.1).
+  Se uso R 4.6.0 (ver resultados/sesion_R.txt).
+
+COMO SIMULAR DE NUEVO LAS CADENAS (VARIAS HORAS)
+  En EJECUTAR_TODO.R poner REGENERAR_CADENAS <- TRUE. Con seis cadenas en paralelo, el tiempo por cadena
+  fue de 100-116 min (Ising), unos 18 min (grises) y 128-200 min (RGB). Las semillas estan fijas
+  en el codigo (semilla base 194820252 en src/00_CONFIGURACION.R; las semillas de cada escenario y de cada
+  cadena se derivan de ella en los scripts de cada modelo), por lo que la simulacion es reproducible.
+
+QUE HACE CADA SCRIPT DE src/
+  00_CONFIGURACION.R          paquetes, semilla, rutas, funciones comunes, hiperparametros y condiciones del MCMC
+  01_CARGAR_DATOS.R           lee las tres imagenes
+  02_GRAFO.R                  malla de 4 vecinos (grafo, matriz laplaciana, tablero de ajedrez)
+  03.1.A a 03.1.D             analisis descriptivo (binaria, grises, RGB y comparacion)
+  03.2 ISING.R                contaminacion, hiperparametros, algoritmo y valores iniciales del modelo de Ising
+  03.3 GRISES.R               lo mismo para el modelo gaussiano espacial
+  03.4 RGB.R                  lo mismo para el modelo gaussiano multivariado (incluye el paso de reescalamiento)
+  03.2.P / 03.3.P / 03.4.P    corridas piloto (calibracion): numero de barridos, calentamiento, log-determinante
+  03.2.F / 03.3.F / 03.4.F    corridas finales y resultados: cadenas, diagnosticos, restauraciones, tablas, figuras
+  MAIN.R                      ejecuta todo en orden segun FASE ("PILOTO" o "FINAL")
+
+DE DONDE SALE CADA PARTE DEL INFORME
+  Seccion 2.2 (grafo)                   02_GRAFO.R                 resultados/tablas/2_2
+  Seccion 3.1 (descriptivo)             03.1.A, 03.1.B, 03.1.C, 03.1.D   resultados/figuras/3_1 y tablas/3_1
+  Seccion 3.2 (Ising), piloto           03.2.P PILOTO ISING.R      resultados/figuras/piloto y tablas/piloto
+  Seccion 3.2 (Ising), final            03.2.F RESULTADOS ISING.R  resultados/figuras/3_2 y tablas/3_2
+  Seccion 3.3 (grises), piloto          03.3.P PILOTO GRISES.R     resultados/figuras/piloto y tablas/piloto
+  Seccion 3.3 (grises), final           03.3.F RESULTADOS GRISES.R resultados/figuras/3_3 y tablas/3_3
+  Seccion 3.4 (RGB), piloto             03.4.P PILOTO RGB.R        resultados/figuras/piloto y tablas/piloto
+  Seccion 3.4 (RGB), final              03.4.F RESULTADOS RGB.R    resultados/figuras/3_4 y tablas/3_4
+  Las tablas de hiperparametros de cada modelo salen de 03.2 ISING.R, 03.3 GRISES.R y 03.4 RGB.R; las de contaminacion,
+  condiciones de ejecucion y tasas de aceptacion, de los scripts .F de cada modelo (carpetas de tablas 3_2, 3_3 y 3_4).
+
+NOTA SOBRE LAS IMAGENES
+  Las imagenes originales solo se usan para contaminarlas y para evaluar la calidad de la restauracion
+  al final. No se usan para seleccionar parametros, estimar las restauraciones ni escoger la
+  realizacion del ruido.

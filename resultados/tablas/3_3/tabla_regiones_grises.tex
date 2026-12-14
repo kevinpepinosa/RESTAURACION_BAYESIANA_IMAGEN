@@ -1,0 +1,21 @@
+\begin{table}[H]
+\centering
+\caption{\label{tab:regiones-grises}Restauración por región según la mayor diferencia de cada píxel con sus vecinos en la imagen original (umbrales 0.05 y 0.25).}
+\centering
+\begin{tabular}[t]{rlrrrrr}
+\toprule
+$\sigma_0$ & Región & Píxeles & MSE contaminada & MSE restaurada & DE posterior media & Reducción del MSE (\%)\\
+\midrule
+0.05 & Homogénea & 11245 & 0.0025 & 0.0022 & 0.0165 & 9.4354\\
+0.05 & Intermedia & 3707 & 0.0025 & 0.0023 & 0.0165 & 9.5538\\
+0.05 & Borde & 1432 & 0.0026 & 0.0024 & 0.0165 & 7.5351\\
+0.10 & Homogénea & 11245 & 0.0098 & 0.0040 & 0.0575 & 59.1701\\
+0.10 & Intermedia & 3707 & 0.0102 & 0.0045 & 0.0575 & 55.3967\\
+\addlinespace
+0.10 & Borde & 1432 & 0.0103 & 0.0074 & 0.0576 & 27.9215\\
+0.20 & Homogénea & 11245 & 0.0399 & 0.0041 & 0.0943 & 89.6601\\
+0.20 & Intermedia & 3707 & 0.0387 & 0.0061 & 0.0941 & 84.1411\\
+0.20 & Borde & 1432 & 0.0405 & 0.0222 & 0.0940 & 45.1708\\
+\bottomrule
+\end{tabular}
+\end{table}

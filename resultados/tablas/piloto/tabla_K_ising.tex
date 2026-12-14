@@ -1,0 +1,20 @@
+\begin{table}[H]
+\centering
+\caption{\label{tab:piloto-K-ising}Sensibilidad al número de barridos $K$ y al inicio de la imagen auxiliar (piloto, $\rho_0 = 0.10$, 6 cadenas de 5000 iteraciones). Iter./cadena: iteraciones por cadena para $n_{\text{eff}} = 16000$; Horas final: tiempo estimado por cadena.}
+\centering
+\begin{tabular}[t]{lrrrrrrrrrrrrrr}
+\toprule
+Inicio aux. & $K$ & Calent. & $\hat\beta$ & $Q_{2.5}$ & $Q_{97.5}$ & $\hat\rho$ & $n_{\text{eff}}(\beta)$ & $\hat R(\beta)$ & $r_1(\beta)$ & Acept. & $\delta$ & s/iter. & Iter./cadena & Horas final\\
+\midrule
+actual & 5 & NA & 0.676 & 0.617 & 0.743 & 0.092 & 193.756 & 1.024 & 0.974 & 0.441 & 0.019 & 0.034 & 206446 & 1.964\\
+actual & 10 & 2400 & 0.601 & 0.569 & 0.637 & 0.087 & 339.411 & 1.010 & 0.956 & 0.415 & 0.015 & 0.075 & 122566 & 2.602\\
+actual & 20 & 1000 & 0.563 & 0.541 & 0.587 & 0.082 & 723.031 & 1.004 & 0.938 & 0.474 & 0.010 & 0.117 & 88517 & 2.919\\
+tablero & 5 & 1000 & 0.451 & 0.441 & 0.463 & 0.061 & 1120.366 & 1.002 & 0.907 & 0.440 & 0.007 & 0.040 & 57125 & 0.644\\
+tablero & 10 & 2300 & 0.467 & 0.457 & 0.478 & 0.065 & 834.419 & 1.009 & 0.903 & 0.440 & 0.007 & 0.069 & 51773 & 1.029\\
+\addlinespace
+tablero & 20 & 1000 & 0.474 & 0.463 & 0.484 & 0.067 & 1291.880 & 1.001 & 0.897 & 0.453 & 0.006 & 0.115 & 49541 & 1.618\\
+tablero & 50 & 1000 & 0.477 & 0.468 & 0.487 & 0.067 & 1378.528 & 1.001 & 0.888 & 0.435 & 0.007 & 0.274 & 46427 & 3.614\\
+tablero & 100 & NA & 0.478 & 0.469 & 0.488 & 0.068 & 845.089 & 1.013 & 0.888 & 0.426 & 0.007 & 0.531 & 47333 & 7.346\\
+\bottomrule
+\end{tabular}
+\end{table}

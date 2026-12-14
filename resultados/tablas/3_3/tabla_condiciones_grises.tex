@@ -1,0 +1,20 @@
+\begin{table}[H]
+\centering
+\caption{\label{tab:condiciones-grises}Condiciones de ejecución del algoritmo MCMC del modelo gaussiano espacial.}
+\centering
+\begin{tabular}[t]{ll}
+\toprule
+Elemento & Valor\\
+\midrule
+Cadenas por escenario & 6\\
+Iteraciones por cadena & 420 000 / 140 000 / 205 000\\
+Calentamiento & 2 000\\
+Iteraciones retenidas por escenario & 2 508 000 /   828 000 / 1 218 000\\
+Log-determinante & Valores propios de $\mathbf{L}$\\
+\addlinespace
+Propuestas de $\tau$ y $\lambda$ & Caminata aleatoria en escala logarítmica\\
+Ajuste de $\delta$ & Primeras 1000 iteraciones; aceptación objetivo 0.44\\
+Adelgazamiento & Ninguno\\
+\bottomrule
+\end{tabular}
+\end{table}

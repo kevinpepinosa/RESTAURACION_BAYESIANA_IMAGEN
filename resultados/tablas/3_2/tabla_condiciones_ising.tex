@@ -1,0 +1,22 @@
+\begin{table}[H]
+\centering
+\caption{\label{tab:condiciones-ising}Condiciones de ejecución del algoritmo MCMC del modelo de Ising.}
+\centering
+\begin{tabular}[t]{ll}
+\toprule
+Elemento & Valor\\
+\midrule
+Previa de $\beta$ & $\mathcal{G}(5,\ 10.6)$\\
+Previa de $\rho$ & $\text{Beta}(1,1)$ truncada en $(0, 1/2)$\\
+Cadenas por escenario & 6\\
+Iteraciones por cadena & 52 000\\
+Calentamiento & 2 000\\
+\addlinespace
+Iteraciones retenidas por escenario & 300 000\\
+Barridos auxiliares $K$ & 20\\
+Inicio de la imagen auxiliar & Tablero de ajedrez\\
+Ajuste de $\delta$ & Primeras 1000 iteraciones; aceptación objetivo 0.44\\
+Adelgazamiento & Ninguno\\
+\bottomrule
+\end{tabular}
+\end{table}

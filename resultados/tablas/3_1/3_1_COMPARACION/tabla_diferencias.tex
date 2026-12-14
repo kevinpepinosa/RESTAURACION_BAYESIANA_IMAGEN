@@ -1,0 +1,18 @@
+\begin{table}[H]
+\centering
+\caption{\label{tab:diferencias}Principales diferencias entre las tres representaciones.}
+\centering
+\begin{tabular}[t]{llll}
+\toprule
+Característica & Binaria & Escala de grises & RGB\\
+\midrule
+Valor por píxel & Un estado: 0 o 1 & Una intensidad en [0, 1] & Vector (R, G, B) en [0, 1]\\
+Largo del vector & 16384 & 16384 & 49152\\
+Valores distintos & 2 & 251 & 256 / 256 / 256\\
+Media & 0.670 & 0.506 & 0.555 / 0.415 / 0.379\\
+Semejanza entre vecinos & 97.1 \% parejas iguales & cor = 0.961 & cor = 0.940 / 0.925 / 0.926\\
+\addlinespace
+Modelo & Ising & GMRF & GMRF multivariado\\
+\bottomrule
+\end{tabular}
+\end{table}

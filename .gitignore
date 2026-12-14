@@ -1,0 +1,6 @@
+.Rproj.user/
+.Rhistory
+.RData
+.RDataTmp*
+resultados/cadenas/final_grises_*.rds
+resultados/cadenas/final_rgb_*.rds

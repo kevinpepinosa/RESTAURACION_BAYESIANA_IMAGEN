@@ -1,0 +1,21 @@
+\begin{table}[H]
+\centering
+\caption{\label{tab:canales-rgb}Restauración por canal y estimación de la matriz de covarianzas del ruido. La correlación se calcula para los pares rojo--verde, verde--azul y azul--rojo; el ruido simulado es independiente entre canales.}
+\centering
+\begin{tabular}[t]{rlrrrrrrr}
+\toprule
+$\sigma_0$ & Canal & MSE contaminada & MSE restaurada & $\sigma_0^2$ & $\hat\Sigma_{cc}$ & Residuo medio $(y - \hat x)^2$ & Corr. estimada con el siguiente canal & Reducción del MSE (\%)\\
+\midrule
+0.05 & Rojo & 0.0025 & 0.0017 & 0.0025 & 0.0009 & 0.0002 & -0.2873 & 32.2192\\
+0.05 & Verde & 0.0025 & 0.0011 & 0.0025 & 0.0016 & 0.0011 & -0.5176 & 56.8925\\
+0.05 & Azul & 0.0025 & 0.0015 & 0.0025 & 0.0011 & 0.0005 & 0.1362 & 37.9740\\
+0.10 & Rojo & 0.0097 & 0.0043 & 0.0100 & 0.0048 & 0.0028 & -0.4103 & 55.5260\\
+0.10 & Verde & 0.0100 & 0.0035 & 0.0100 & 0.0068 & 0.0059 & -0.5531 & 64.6099\\
+\addlinespace
+0.10 & Azul & 0.0098 & 0.0043 & 0.0100 & 0.0052 & 0.0037 & -0.2825 & 55.7660\\
+0.20 & Rojo & 0.0395 & 0.0117 & 0.0400 & 0.0263 & 0.0207 & -0.4106 & 70.3355\\
+0.20 & Verde & 0.0401 & 0.0120 & 0.0400 & 0.0272 & 0.0244 & -0.4304 & 70.0592\\
+0.20 & Azul & 0.0401 & 0.0127 & 0.0400 & 0.0270 & 0.0223 & -0.3105 & 68.4269\\
+\bottomrule
+\end{tabular}
+\end{table}

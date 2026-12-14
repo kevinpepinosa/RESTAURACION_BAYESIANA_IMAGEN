@@ -1,0 +1,14 @@
+\begin{table}[H]
+\centering
+\caption{\label{tab:calidad-grises}Calidad de la restauración y estimación de la varianza del ruido. El residuo medio es la parte de $\mathbf{y}$ que el modelo atribuye al ruido; la diferencia con la varianza empírica queda dentro de $\hat{\mathbf{x}}$.}
+\centering
+\begin{tabular}[t]{rrrrrrrrrrr}
+\toprule
+$\sigma_0$ & MSE contaminada & MSE restaurada & Reducción del MSE (\%) & SNR contaminada (dB) & SNR restaurada (dB) & $\sigma_0^2$ & Var. empírica del ruido & $\hat\sigma^2$ & Residuo medio $(y - \hat x)^2$ & DE posterior media\\
+\midrule
+0.05 & 0.0025 & 0.0023 & 9.2930 & 21.3003 & 21.7239 & 0.0025 & 0.0025 & 0.0003 & 0.0000 & 0.0165\\
+0.10 & 0.0099 & 0.0044 & 55.4524 & 15.3161 & 18.8279 & 0.0100 & 0.0099 & 0.0053 & 0.0020 & 0.0575\\
+0.20 & 0.0397 & 0.0062 & 84.4754 & 9.2877 & 17.3775 & 0.0400 & 0.0397 & 0.0334 & 0.0245 & 0.0942\\
+\bottomrule
+\end{tabular}
+\end{table}

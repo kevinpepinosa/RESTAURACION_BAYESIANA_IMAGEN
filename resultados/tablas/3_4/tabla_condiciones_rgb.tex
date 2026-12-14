@@ -1,0 +1,21 @@
+\begin{table}[H]
+\centering
+\caption{\label{tab:condiciones-rgb}Condiciones de ejecución del algoritmo MCMC del modelo gaussiano multivariado.}
+\centering
+\begin{tabular}[t]{ll}
+\toprule
+Elemento & Valor\\
+\midrule
+Cadenas por escenario & 6\\
+Iteraciones por cadena & 160 000\\
+Calentamiento & 2 000\\
+Iteraciones retenidas por escenario & 948 000\\
+Log-determinante & Valores propios de $\mathbf{L}$\\
+\addlinespace
+Propuesta de $\lambda$ & Caminata aleatoria en escala logarítmica\\
+Paso de reescalamiento & $(\lambda, \boldsymbol{\Omega}) \to (c\lambda, \boldsymbol{\Omega}/c)$, $\log c \sim \mathcal{N}(0, \delta^2)$\\
+Ajuste de $\delta$ & Primeras 1000 iteraciones; aceptación objetivo 0.44\\
+Adelgazamiento & Ninguno\\
+\bottomrule
+\end{tabular}
+\end{table}
